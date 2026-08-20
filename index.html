@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -45,6 +45,18 @@
 
   /* ---------- Header ---------- */
   header{ text-align:center; margin-bottom:22px; position:relative;}
+  .login-link{
+    position:absolute; top:0; right:0;
+    display:inline-flex; align-items:center; gap:6px;
+    background:transparent; border:1.5px solid var(--forest); color:var(--forest);
+    text-decoration:none; padding:8px 16px; border-radius:99px;
+    font-family:'Work Sans', sans-serif; font-weight:600; font-size:0.82rem;
+    transition:background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .login-link:hover{ background:var(--forest); color:var(--paper); transform:translateY(-1px); }
+  @media (max-width:640px){
+    .login-link{ position:static; margin-bottom:14px; }
+  }
   .eyebrow{
     font-family:'Caveat', cursive; font-size:1.35rem; color:var(--ochre-dark);
     letter-spacing:0.3px; margin-bottom:-6px; display:block; transform:rotate(-1.2deg);
@@ -273,6 +285,7 @@
 <div class="wrap">
 
   <header>
+    <a href="panel-docente.html" class="login-link">🔒 Login docente</a>
     <span class="eyebrow">Jardín Botánico "Ing. Ftal. Lucas D. Roic" · FCF-UNSE</span>
     <h1>Cuaderno de Campo: Flora Santiagueña</h1>
     <p class="sub">Álbum del curso. Cada especie es una ficha del monte santiagueño — completala con tu propia foto cuando la encuentres.</p>
@@ -357,7 +370,7 @@
 </div>
 
 <script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbxgdIV49VxBmIXcGpDpyc7hXCHBbujqCUxf1oFp9V5OffvG8vkaUcKizt0vTuejRqi6/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyDkgDwjPltisaPDvRbtkfhBJ_XVygAsyt68tyPCqvQi7JBw8Eak6JZ_rYuAIqNaPsK/exec";
 
 /* ================= DATA ================= */
 const SPECIES = [
