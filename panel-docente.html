@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel del Docente — Flora Santiagueña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE6D3;
+    --paper-dark:#E1D6B8;
+    --paper-deep:#D9CBA3;
+    --ink:#2F3B24;
+    --forest:#465A30;
+    --leaf:#7C9A5D;
+    --ochre:#B8823D;
+    --ochre-dark:#96692E;
+    --stamp:#A33B2B;
+    --stamp-dark:#7E2C1F;
+    --gold:#D9A441;
+    --card-shadow: 0 3px 0 rgba(47,59,36,0.08), 0 8px 20px rgba(47,59,36,0.10);
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 12% 10%, rgba(163,59,43,0.06), transparent 40%),
+      radial-gradient(circle at 88% 90%, rgba(124,154,93,0.12), transparent 45%),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  .paper-texture{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(47,59,36,0.015) 0px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(47,59,36,0.012) 0px, transparent 1px, transparent 3px);
+  }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:28px 20px 80px;}
+
+  /* ---------- Header ---------- */
+  header{ text-align:center; margin-bottom:26px; position:relative;}
+  .eyebrow{
+    font-family:'Caveat', cursive; font-size:1.35rem; color:var(--stamp-dark);
+    letter-spacing:0.3px; margin-bottom:-6px; display:block; transform:rotate(-1.2deg);
+  }
+  h1{
+    font-family:'Fraunces', serif; font-weight:700; font-size:clamp(1.8rem, 4.6vw, 2.7rem);
+    margin:6px 0 4px; color:var(--forest); letter-spacing:-0.5px;
+  }
+  header p.sub{ color:#5b6650; font-size:0.98rem; max-width:520px; margin:0 auto;}
+  .stitch-line{
+    border:none; height:2px; background-image:linear-gradient(90deg, transparent, var(--ochre) 15%, var(--ochre) 85%, transparent);
+    opacity:0.4; margin:22px auto; max-width:640px;
+  }
+
+  /* ---------- Login ---------- */
+  .login-stage{ min-height:70vh; display:flex; align-items:center; justify-content:center; }
+  .login-card{
+    background:#faf6ea; border-radius:14px; box-shadow:0 16px 40px rgba(47,59,36,0.18);
+    padding:36px 34px 30px; width:100%; max-width:360px; text-align:center; position:relative;
+    border:1px solid rgba(47,59,36,0.08);
+  }
+  .login-card .seal{
+    width:56px; height:56px; border-radius:50%; background:var(--forest); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.5rem;
+    box-shadow:0 3px 0 rgba(0,0,0,0.15);
+  }
+  .login-card h2{font-family:'Fraunces', serif; font-size:1.35rem; margin:0 0 4px; color:var(--forest);}
+  .login-card p{font-size:0.85rem; color:#7a8468; margin:0 0 20px;}
+  .field{ text-align:left; margin-bottom:14px; }
+  .field label{ font-size:0.78rem; font-weight:600; color:var(--forest); display:block; margin-bottom:5px;}
+  .field input{
+    width:100%; padding:11px 13px; border-radius:8px; border:1.5px solid rgba(47,59,36,0.18);
+    background:#fff; font-family:'Work Sans'; font-size:0.95rem; color:var(--ink);
+  }
+  .field input:focus{outline:2.5px solid var(--ochre); outline-offset:1px;}
+  .login-btn{
+    width:100%; background:var(--forest); color:var(--paper); border:none; padding:12px 18px;
+    border-radius:8px; font-family:'Work Sans'; font-weight:700; font-size:0.95rem; cursor:pointer;
+    box-shadow:0 2px 0 rgba(0,0,0,0.15); margin-top:6px; transition:transform 0.12s ease;
+  }
+  .login-btn:hover{transform:translateY(-1px);}
+  .login-btn:disabled{opacity:0.6; cursor:wait;}
+  .login-error{ color:var(--stamp); font-size:0.82rem; margin-top:12px; min-height:1.2em; }
+  .login-hint{font-size:0.72rem; color:#9a9583; margin-top:16px;}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .search-box{ flex:1 1 220px; position:relative; }
+  .search-box input{
+    width:100%; padding:11px 14px 11px 38px; border-radius:8px; border:1.5px solid rgba(47,59,36,0.18);
+    background:#fbf8f0; font-family:'Work Sans'; font-size:0.92rem; color:var(--ink);
+  }
+  .search-box svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:0.5;}
+  .toolbar-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  select#filterEstado, select#filterEspecie{
+    padding:10px 12px; border-radius:8px; border:1.5px solid rgba(47,59,36,0.18);
+    background:#fbf8f0; font-family:'Work Sans'; font-size:0.85rem; color:var(--ink);
+  }
+  .refresh-btn, .logout-btn{
+    background:transparent; border:1.5px solid var(--forest); color:var(--forest); padding:9px 16px;
+    border-radius:8px; font-family:'Work Sans'; font-weight:600; font-size:0.85rem; cursor:pointer;
+  }
+  .refresh-btn:hover{background:var(--forest); color:var(--paper);}
+  .logout-btn{border-color:var(--stamp); color:var(--stamp);}
+  .logout-btn:hover{background:var(--stamp); color:#fff;}
+
+  .stats-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .stat-pill{
+    background:var(--paper-dark); border-radius:99px; padding:8px 16px; font-size:0.82rem;
+    color:var(--forest); font-weight:600; border:1px solid rgba(47,59,36,0.1);
+  }
+  .stat-pill b{font-family:'Space Mono', monospace; font-weight:700;}
+
+  /* ---------- Gallery ---------- */
+  .gallery{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:20px; }
+  .photo-card{
+    background:#faf6ea; border-radius:var(--radius); box-shadow:var(--card-shadow);
+    overflow:hidden; position:relative; border:1px solid rgba(47,59,36,0.07);
+  }
+  .photo-card:nth-child(4n){transform:rotate(0.5deg);}
+  .photo-card:nth-child(4n+2){transform:rotate(-0.5deg);}
+  .photo-thumb{
+    height:170px; background:var(--paper-deep); position:relative; overflow:hidden; cursor:zoom-in;
+  }
+  .photo-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-thumb .placeholder{
+    display:flex; align-items:center; justify-content:center; height:100%; opacity:0.4; font-size:2rem;
+  }
+  .stamp-badge{
+    position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%;
+    border:2.5px solid var(--stamp); color:var(--stamp); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace; font-size:0.6rem; font-weight:700; text-align:center; line-height:1.05;
+    transform:rotate(-14deg); background:rgba(255,255,255,0.85); opacity:0; transition:opacity 0.15s ease;
+    pointer-events:none;
+  }
+  .photo-card.aprobada .stamp-badge{opacity:0.92;}
+  .photo-body{padding:12px 14px 14px;}
+  .photo-body .especie{font-family:'Fraunces', serif; font-weight:600; font-size:1rem; color:var(--forest); margin:0 0 2px;}
+  .photo-body .cientifico{font-style:italic; font-size:0.75rem; color:#7a8468; margin:0 0 8px;}
+  .photo-meta{ font-size:0.78rem; color:#6b7660; display:flex; flex-direction:column; gap:2px; margin-bottom:10px;}
+  .photo-meta span b{color:var(--ink);}
+  .photo-comentario{
+    font-size:0.83rem; color:var(--ink); background:#fbf3e2; border-left:3px solid var(--gold);
+    padding:8px 10px; border-radius:4px; margin-bottom:10px;
+  }
+  .photo-actions{display:flex; gap:8px;}
+  .btn-approve, .btn-reject{
+    flex:1; border:none; padding:8px 10px; border-radius:7px; font-family:'Work Sans'; font-weight:600;
+    font-size:0.78rem; cursor:pointer;
+  }
+  .btn-approve{background:var(--forest); color:var(--paper);}
+  .btn-approve.active{background:var(--stamp);}
+  .btn-reject{background:transparent; border:1.5px solid rgba(47,59,36,0.2); color:#6b7660;}
+  .btn-reject:hover{border-color:var(--stamp); color:var(--stamp);}
+
+  .empty-state{
+    text-align:center; padding:60px 20px; color:#8a9078;
+  }
+  .empty-state .big{font-size:2.4rem; margin-bottom:10px;}
+  .empty-state p{font-family:'Caveat', cursive; font-size:1.3rem;}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed; inset:0; background:rgba(20,24,14,0.88); z-index:80; display:none;
+    align-items:center; justify-content:center; padding:24px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:92vw; max-height:86vh; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+  .lightbox-close{
+    position:absolute; top:20px; right:24px; background:rgba(255,255,255,0.12); border:none; color:#fff;
+    width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.2rem;
+  }
+
+  footer{ text-align:center; margin-top:40px; font-size:0.78rem; color:#9a9583; }
+
+  @media (max-width:520px){
+    .toolbar{flex-direction:column; align-items:stretch;}
+    .toolbar-actions{justify-content:space-between;}
+  }
+</style>
+</head>
+<body>
+<div class="paper-texture"></div>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Jardín Botánico "Lucas D. Roic"</span>
+    <h1>Panel del Docente</h1>
+    <p class="sub">Fotos enviadas por el curso para el Cuaderno de Campo de Flora Santiagueña.</p>
+  </header>
+  <hr class="stitch-line">
+
+  <!-- ============ LOGIN ============ -->
+  <div class="login-stage" id="loginStage">
+    <div class="login-card">
+      <div class="seal">🔒</div>
+      <h2>Acceso docente</h2>
+      <p>Ingresá tus credenciales para ver las fotos del curso.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">Ingresar</button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+      <p class="login-hint">Acceso exclusivo para el/la docente a cargo.</p>
+    </div>
+  </div>
+
+  <!-- ============ PANEL (oculto hasta login) ============ -->
+  <div id="panel" style="display:none;">
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#465A30" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar por alumno o especie...">
+      </div>
+      <div class="toolbar-actions">
+        <select id="filterEspecie"><option value="">Todas las especies</option></select>
+        <select id="filterEstado">
+          <option value="">Todos los estados</option>
+          <option value="aprobada">Aprobadas</option>
+          <option value="pendiente">Pendientes</option>
+        </select>
+        <button class="refresh-btn" id="refreshBtn">Actualizar</button>
+        <button class="logout-btn" id="logoutBtn">Salir</button>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="big">🌵</div>
+      <p>Todavía no llegó ninguna foto.</p>
+    </div>
+  </div>
+
+  <footer>Panel conectado a la planilla de Google Sheets del curso · Datos privados, solo visibles con acceso docente.</footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN: pegá acá la URL de tu Web App de Apps Script
+   (Extensiones > Apps Script > Implementar > Nueva implementación > Web App)
+   ===================================================================== */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxgdIV49VxBmIXcGpDpyc7hXCHBbujqCUxf1oFp9V5OffvG8vkaUcKizt0vTuejRqi6/exec";
+
+let sessionUser = null;
+let allPhotos = [];
+
+/* ---------- Helper: POST a Apps Script sin preflight CORS ---------- */
+async function callBackend(payload){
+  const res = await fetch(GAS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // evita preflight OPTIONS
+    body: JSON.stringify(payload)
+  });
+  if(!res.ok) throw new Error("Error de red: " + res.status);
+  return res.json();
+}
+
+/* ---------- Login ---------- */
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const usuario = document.getElementById('usuario').value.trim();
+  const contrasena = document.getElementById('contrasena').value;
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginError');
+  err.textContent = '';
+  btn.disabled = true; btn.textContent = 'Verificando...';
+  try{
+    const r = await callBackend({ action:'login', usuario, contrasena });
+    if(r.ok){
+      sessionUser = usuario;
+      document.getElementById('loginStage').style.display = 'none';
+      document.getElementById('panel').style.display = 'block';
+      cargarFotos();
+    } else {
+      err.textContent = 'Usuario o contraseña incorrectos.';
+    }
+  }catch(ex){
+    err.textContent = 'No se pudo conectar con el servidor. Revisá la URL de Apps Script.';
+    console.error(ex);
+  }
+  btn.disabled = false; btn.textContent = 'Ingresar';
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  sessionUser = null;
+  document.getElementById('panel').style.display = 'none';
+  document.getElementById('loginStage').style.display = 'flex';
+  document.getElementById('usuario').value = '';
+  document.getElementById('contrasena').value = '';
+});
+
+/* ---------- Cargar fotos ---------- */
+async function cargarFotos(){
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '<div class="empty-state"><div class="big">🌱</div><p>Cargando fotos...</p></div>';
+  try{
+    const r = await callBackend({ action:'listarFotos' });
+    allPhotos = (r.fotos || []).sort((a,b)=> new Date(b.fecha) - new Date(a.fecha));
+    poblarFiltroEspecies();
+    renderStats();
+    renderGallery();
+  }catch(ex){
+    gallery.innerHTML = '<div class="empty-state"><div class="big">⚠️</div><p>No se pudieron cargar las fotos.</p></div>';
+    console.error(ex);
+  }
+}
+
+function poblarFiltroEspecies(){
+  const sel = document.getElementById('filterEspecie');
+  const actuales = new Set(Array.from(sel.options).map(o=>o.value));
+  const especies = Array.from(new Set(allPhotos.map(p=>p.especieNombre))).sort((a,b)=>a.localeCompare(b,'es'));
+  especies.forEach(esp=>{
+    if(!actuales.has(esp)){
+      const opt = document.createElement('option');
+      opt.value = esp; opt.textContent = esp;
+      sel.appendChild(opt);
+    }
+  });
+}
+
+function renderStats(){
+  const total = allPhotos.length;
+  const aprobadas = allPhotos.filter(p=>p.aprobada).length;
+  const alumnos = new Set(allPhotos.map(p=>p.alumno)).size;
+  const especies = new Set(allPhotos.map(p=>p.especieNombre)).size;
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-pill">Fotos totales: <b>${total}</b></div>
+    <div class="stat-pill">Aprobadas: <b>${aprobadas}</b></div>
+    <div class="stat-pill">Alumnos: <b>${alumnos}</b></div>
+    <div class="stat-pill">Especies cubiertas: <b>${especies}</b></div>
+  `;
+}
+
+function renderGallery(){
+  const gallery = document.getElementById('gallery');
+  const empty = document.getElementById('emptyState');
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const fEspecie = document.getElementById('filterEspecie').value;
+  const fEstado = document.getElementById('filterEstado').value;
+
+  let filtradas = allPhotos.filter(p=>{
+    const matchQ = !q || (p.alumno||'').toLowerCase().includes(q) || (p.especieNombre||'').toLowerCase().includes(q);
+    const matchEsp = !fEspecie || p.especieNombre === fEspecie;
+    const matchEstado = !fEstado || (fEstado==='aprobada' ? p.aprobada : !p.aprobada);
+    return matchQ && matchEsp && matchEstado;
+  });
+
+  if(filtradas.length===0){
+    gallery.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  gallery.innerHTML = filtradas.map(p=>`
+    <div class="photo-card ${p.aprobada?'aprobada':''}" data-id="${p.id}">
+      <div class="photo-thumb" onclick="abrirLightbox('${p.fotoUrl}')">
+        ${p.fotoUrl ? `<img src="${p.fotoUrl}" alt="${p.especieNombre}">` : `<div class="placeholder">🌵</div>`}
+        <div class="stamp-badge">APROBADA<br>✓</div>
+      </div>
+      <div class="photo-body">
+        <p class="especie">${p.especieNombre || 'Sin especie'}</p>
+        <p class="cientifico">${p.especieCientifico || ''}</p>
+        <div class="photo-meta">
+          <span><b>Alumno:</b> ${p.alumno || '—'}</span>
+          <span><b>Fecha:</b> ${formatFecha(p.fecha)}</span>
+        </div>
+        ${p.comentario ? `<div class="photo-comentario">"${escapeHtml(p.comentario)}"</div>` : ''}
+        <div class="photo-actions">
+          <button class="btn-approve ${p.aprobada?'active':''}" onclick="toggleAprobacion('${p.id}', true)">
+            ${p.aprobada ? '✓ Aprobada' : 'Aprobar'}
+          </button>
+          <button class="btn-reject" onclick="toggleAprobacion('${p.id}', false)">Quitar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function formatFecha(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  if(isNaN(d)) return iso;
+  return d.toLocaleDateString('es-AR', {day:'2-digit', month:'2-digit', year:'numeric'});
+}
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+async function toggleAprobacion(id, valor){
+  const card = document.querySelector(`.photo-card[data-id="${id}"]`);
+  if(card) card.style.opacity = '0.5';
+  try{
+    await callBackend({ action:'moderarFoto', id, aprobada: valor });
+    const item = allPhotos.find(p=>p.id===id);
+    if(item) item.aprobada = valor;
+    renderStats();
+    renderGallery();
+  }catch(ex){
+    console.error(ex);
+    if(card) card.style.opacity = '1';
+  }
+}
+
+/* ---------- Lightbox ---------- */
+function abrirLightbox(url){
+  if(!url) return;
+  document.getElementById('lightboxImg').src = url;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightboxClose').addEventListener('click', ()=>{
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', (e)=>{
+  if(e.target.id==='lightbox') document.getElementById('lightbox').classList.remove('open');
+});
+
+/* ---------- Filtros y refresco ---------- */
+document.getElementById('searchInput').addEventListener('input', renderGallery);
+document.getElementById('filterEspecie').addEventListener('change', renderGallery);
+document.getElementById('filterEstado').addEventListener('change', renderGallery);
+document.getElementById('refreshBtn').addEventListener('click', cargarFotos);
+</script>
+</body>
+</html>

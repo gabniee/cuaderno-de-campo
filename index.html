@@ -1,0 +1,858 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno de Campo — Flora Santiagueña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE6D3;
+    --paper-dark:#E1D6B8;
+    --paper-deep:#D9CBA3;
+    --ink:#2F3B24;
+    --forest:#465A30;
+    --leaf:#7C9A5D;
+    --ochre:#B8823D;
+    --ochre-dark:#96692E;
+    --brick:#8C3E2A;
+    --gold:#D9A441;
+    --card-shadow: 0 3px 0 rgba(47,59,36,0.08), 0 8px 20px rgba(47,59,36,0.10);
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 8%, rgba(124,154,93,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(184,130,61,0.12), transparent 45%),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  .paper-texture{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(47,59,36,0.015) 0px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(47,59,36,0.012) 0px, transparent 1px, transparent 3px);
+  }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:28px 20px 80px;}
+
+  /* ---------- Header ---------- */
+  header{ text-align:center; margin-bottom:22px; position:relative;}
+  .eyebrow{
+    font-family:'Caveat', cursive; font-size:1.35rem; color:var(--ochre-dark);
+    letter-spacing:0.3px; margin-bottom:-6px; display:block; transform:rotate(-1.2deg);
+  }
+  h1{
+    font-family:'Fraunces', serif; font-weight:700; font-size:clamp(2rem, 5vw, 3.1rem);
+    margin:6px 0 4px; color:var(--forest); letter-spacing:-0.5px;
+  }
+  header p.sub{
+    color:#5b6650; font-size:1rem; max-width:560px; margin:0 auto;
+  }
+  .stitch-line{
+    border:none; height:2px; background-image:linear-gradient(90deg, transparent, var(--ochre) 15%, var(--ochre) 85%, transparent);
+    opacity:0.4; margin:22px auto; max-width:640px;
+  }
+
+  /* ---------- Progress ---------- */
+  .progress-card{
+    background:var(--paper-dark); border-radius:var(--radius); padding:16px 22px;
+    max-width:640px; margin:0 auto 30px; box-shadow:var(--card-shadow);
+    border:1px solid rgba(47,59,36,0.08);
+  }
+  .progress-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px; flex-wrap:wrap; gap:6px;}
+  .progress-top strong{font-family:'Fraunces', serif; font-size:1.1rem; color:var(--forest);}
+  .progress-top span{font-size:0.85rem; color:#6b7660;}
+  .progress-track{ height:12px; border-radius:8px; background:rgba(47,59,36,0.10); overflow:hidden; position:relative;}
+  .progress-fill{
+    height:100%; border-radius:8px;
+    background:linear-gradient(90deg, var(--leaf), var(--gold));
+    transition:width 0.6s ease; width:0%;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .search-box{
+    flex:1 1 240px; position:relative;
+  }
+  .search-box input{
+    width:100%; padding:11px 14px 11px 38px; border-radius:8px; border:1.5px solid rgba(47,59,36,0.18);
+    background:#fbf8f0; font-family:'Work Sans'; font-size:0.95rem; color:var(--ink);
+  }
+  .search-box input:focus{outline:2.5px solid var(--ochre); outline-offset:1px;}
+  .search-box svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:0.5;}
+  .quiz-btn{
+    background:var(--brick); color:#fbf3e7; border:none; padding:11px 18px; border-radius:8px;
+    font-family:'Work Sans'; font-weight:600; font-size:0.92rem; cursor:pointer; white-space:nowrap;
+    box-shadow:0 2px 0 rgba(0,0,0,0.15); transition:transform 0.12s ease;
+  }
+  .quiz-btn:hover{transform:translateY(-1px);}
+  .quiz-btn:focus-visible, button:focus-visible, input:focus-visible{outline:2.5px solid var(--ochre); outline-offset:2px;}
+
+  .chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:26px;}
+  .chip{
+    font-size:0.8rem; padding:6px 13px; border-radius:99px; border:1.3px solid rgba(47,59,36,0.2);
+    background:transparent; color:var(--forest); cursor:pointer; font-family:'Work Sans'; font-weight:500;
+  }
+  .chip.active{ background:var(--forest); color:var(--paper); border-color:var(--forest);}
+
+  /* ---------- Grid ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:20px;
+  }
+  .card{
+    background:#faf6ea; border-radius:var(--radius); box-shadow:var(--card-shadow);
+    cursor:pointer; overflow:hidden; position:relative; border:1px solid rgba(47,59,36,0.07);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover, .card:focus-visible{transform:translateY(-3px) rotate(0deg); box-shadow:0 10px 24px rgba(47,59,36,0.16);}
+  .card:nth-child(3n){transform:rotate(0.6deg);}
+  .card:nth-child(3n+1){transform:rotate(-0.6deg);}
+  .card:nth-child(3n):hover{transform:translateY(-3px) rotate(0.6deg);}
+  .card:nth-child(3n+1):hover{transform:translateY(-3px) rotate(-0.6deg);}
+  .tape{
+    position:absolute; top:-6px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:64px; height:20px; background:rgba(217,164,65,0.55); border:1px solid rgba(184,130,61,0.3);
+    z-index:2;
+  }
+  .card-photo{
+    height:130px; display:flex; align-items:center; justify-content:center;
+    background:var(--paper-deep); position:relative; overflow:hidden;
+  }
+  .card-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .card-photo .empty-leaf{opacity:0.35;}
+  .photo-count{
+    position:absolute; bottom:6px; right:6px; background:var(--forest); color:var(--paper);
+    font-size:0.7rem; padding:2px 7px; border-radius:99px; font-weight:600;
+  }
+  .card-body{padding:12px 14px 15px;}
+  .card-body .vulgar{font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; color:var(--forest); margin:0 0 2px;}
+  .card-body .cientifico{font-style:italic; font-size:0.78rem; color:#7a8468; margin:0;}
+  .card-body .status{
+    font-family:'Caveat', cursive; font-size:1.05rem; margin-top:6px; color:var(--ochre-dark);
+  }
+  .card-body .status.done{color:var(--forest);}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(31,36,22,0.55); z-index:50; display:none;
+    align-items:flex-start; justify-content:center; padding:26px 16px; overflow-y:auto;
+    backdrop-filter:blur(2px);
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--paper); max-width:700px; width:100%; border-radius:14px; padding:0;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35); position:relative; overflow:hidden;
+    animation:pop 0.22s ease;
+  }
+  @keyframes pop{from{opacity:0; transform:translateY(10px) scale(0.98);} to{opacity:1; transform:none;}}
+  .modal-head{
+    background:var(--forest); color:var(--paper); padding:22px 26px 20px; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.15); border:none; color:var(--paper);
+    width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1.1rem; line-height:1;
+  }
+  .modal-head h2{font-family:'Fraunces', serif; font-size:1.7rem; margin:0 0 3px; font-weight:700;}
+  .modal-head .cientifico{font-style:italic; font-size:1.05rem; opacity:0.85; margin:0;}
+  .modal-head .familia-tag{
+    display:inline-block; margin-top:10px; font-size:0.75rem; background:rgba(255,255,255,0.15);
+    padding:4px 11px; border-radius:99px;
+  }
+  .modal-body{padding:22px 26px 26px;}
+  .section-label{
+    font-family:'Caveat', cursive; font-size:1.15rem; color:var(--ochre-dark); margin:0 0 8px; font-weight:700;
+  }
+  .otros-nombres{font-size:0.85rem; color:#6b7660; margin:-10px 0 18px;}
+  .rasgos-list{list-style:none; padding:0; margin:0 0 20px; display:grid; gap:7px;}
+  .rasgos-list li{
+    font-size:0.92rem; padding-left:20px; position:relative; color:var(--ink);
+  }
+  .rasgos-list li::before{content:"🌿"; position:absolute; left:0; top:0.05em; font-size:0.8em;}
+  .usos-tags{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px;}
+  .uso-tag{
+    background:var(--paper-dark); border:1px solid rgba(47,59,36,0.12); font-size:0.78rem;
+    padding:4px 11px; border-radius:99px; color:var(--forest);
+  }
+  .dato-box{
+    background:#fbf3e2; border-left:3px solid var(--gold); padding:12px 16px; border-radius:4px;
+    font-size:0.9rem; margin-bottom:22px; color:#5c4a1f;
+  }
+  .dato-box strong{font-family:'Caveat', cursive; font-size:1.05rem; color:var(--ochre-dark);}
+
+  .gallery-section{border-top:1.5px dashed rgba(47,59,36,0.2); padding-top:18px;}
+  .gallery-grid{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px;}
+  .polaroid{
+    background:#fff; padding:6px 6px 22px; box-shadow:0 3px 10px rgba(0,0,0,0.15); width:110px;
+    font-size:0.68rem; text-align:center; color:#555; position:relative;
+  }
+  .polaroid img{width:98px; height:98px; object-fit:cover; display:block;}
+  .polaroid .who{font-family:'Caveat', cursive; font-size:0.95rem; color:var(--forest); margin-top:4px; display:block;}
+  .empty-gallery-msg{font-size:0.85rem; color:#8a9078; font-style:italic; margin-bottom:14px;}
+
+  .upload-form{
+    background:var(--paper-dark); border-radius:10px; padding:16px; display:grid; gap:10px;
+  }
+  .upload-form label{font-size:0.8rem; font-weight:600; color:var(--forest);}
+  .upload-form input[type=text]{
+    padding:9px 11px; border-radius:6px; border:1.3px solid rgba(47,59,36,0.2); font-family:'Work Sans'; font-size:0.9rem;
+  }
+  .file-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .file-row input[type=file]{font-size:0.82rem; max-width:100%;}
+  .upload-submit{
+    background:var(--ochre); color:#fff; border:none; padding:10px 18px; border-radius:7px;
+    font-weight:600; cursor:pointer; font-family:'Work Sans'; font-size:0.88rem; justify-self:start;
+  }
+  .upload-submit:disabled{opacity:0.55; cursor:wait;}
+  .upload-hint{font-size:0.75rem; color:#7a8468;}
+
+  /* ---------- Quiz ---------- */
+  .quiz-overlay{
+    position:fixed; inset:0; background:rgba(31,36,22,0.6); z-index:60; display:none;
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .quiz-overlay.open{display:flex;}
+  .quiz-card{
+    background:var(--paper); max-width:520px; width:100%; border-radius:14px; padding:28px 26px 26px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35); position:relative;
+  }
+  .quiz-close{
+    position:absolute; top:14px; right:14px; background:rgba(47,59,36,0.1); border:none;
+    width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:1rem;
+  }
+  .quiz-progress{font-size:0.8rem; color:#6b7660; margin-bottom:4px;}
+  .quiz-score{font-family:'Caveat', cursive; font-size:1.2rem; color:var(--ochre-dark); margin-bottom:14px;}
+  .quiz-question{font-family:'Fraunces', serif; font-size:1.25rem; color:var(--forest); margin:0 0 18px; line-height:1.3;}
+  .quiz-question i{color:var(--brick);}
+  .quiz-options{display:grid; gap:10px;}
+  .quiz-opt{
+    text-align:left; padding:12px 15px; border-radius:8px; border:1.5px solid rgba(47,59,36,0.18);
+    background:#faf6ea; cursor:pointer; font-family:'Work Sans'; font-size:0.92rem; color:var(--ink);
+  }
+  .quiz-opt:hover{border-color:var(--ochre);}
+  .quiz-opt.correct{background:#dcead0; border-color:var(--forest); font-weight:600;}
+  .quiz-opt.wrong{background:#f3d9d1; border-color:var(--brick);}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-next{
+    margin-top:18px; background:var(--forest); color:var(--paper); border:none; padding:10px 20px;
+    border-radius:7px; font-weight:600; cursor:pointer; font-family:'Work Sans'; display:none;
+  }
+  .quiz-start-msg{text-align:center;}
+  .quiz-start-msg p{color:#5b6650; margin-bottom:18px;}
+  .quiz-start-btn{
+    background:var(--brick); color:#fbf3e7; border:none; padding:12px 22px; border-radius:8px;
+    font-weight:600; cursor:pointer; font-size:0.95rem;
+  }
+
+  footer{
+    text-align:center; margin-top:50px; font-size:0.78rem; color:#8a9078; line-height:1.7;
+  }
+  footer a{color:var(--ochre-dark);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  @media (max-width:520px){
+    .modal-body{padding:18px;}
+    .modal-head{padding:18px 20px;}
+  }
+</style>
+</head>
+<body>
+<div class="paper-texture"></div>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Jardín Botánico "Ing. Ftal. Lucas D. Roic" · FCF-UNSE</span>
+    <h1>Cuaderno de Campo: Flora Santiagueña</h1>
+    <p class="sub">Álbum del curso. Cada especie es una ficha del monte santiagueño — completala con tu propia foto cuando la encuentres.</p>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <strong id="progressText">0 / 32 especies fotografiadas</strong>
+      <span>por todo el curso</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#465A30" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar por nombre local o científico...">
+    </div>
+    <button class="quiz-btn" id="openQuizBtn">🌱 Modo repaso</button>
+  </div>
+
+  <div class="chips" id="familyChips"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Datos botánicos adaptados de: Palacio, M. O.; Carrizo, E. del V. y Roger, E. (2013).<br>
+    <em>Visita virtual al sector de flora santiagueña en el Jardín Botánico de la FCF-UNSE: I. Árboles.</em> UNSE. ISBN 978-987-1676-06-4.<br>
+    Fotos cargadas por el curso — se guardan en este mismo álbum, visibles para todos.
+  </footer>
+</div>
+
+<!-- Modal ficha -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar ficha">✕</button>
+      <h2 id="mVulgar"></h2>
+      <p class="cientifico" id="mCientifico"></p>
+      <span class="familia-tag" id="mFamilia"></span>
+    </div>
+    <div class="modal-body">
+      <p class="otros-nombres" id="mOtros"></p>
+
+      <p class="section-label">Cómo reconocerla</p>
+      <ul class="rasgos-list" id="mRasgos"></ul>
+
+      <p class="section-label">Usos populares</p>
+      <div class="usos-tags" id="mUsos"></div>
+
+      <div class="dato-box" id="mDatoBox" style="display:none;">
+        <strong>Dato de campo:</strong> <span id="mDato"></span>
+      </div>
+
+      <div class="gallery-section">
+        <p class="section-label">Fotos del curso</p>
+        <div class="gallery-grid" id="mGallery"></div>
+        <p class="empty-gallery-msg" id="mEmptyMsg" style="display:none;">Todavía nadie subió una foto de esta especie. ¡Sé el primero!</p>
+
+        <form class="upload-form" id="uploadForm">
+          <div>
+            <label for="studentName">Tu nombre</label><br>
+            <input type="text" id="studentName" placeholder="Ej: Camila G." required>
+          </div>
+          <div class="file-row">
+            <input type="file" id="photoInput" accept="image/*" capture="environment" required>
+            <button type="submit" class="upload-submit" id="uploadBtn">Subir foto</button>
+          </div>
+          <span class="upload-hint" id="uploadHint">La foto se achica sola para que cargue rápido.</span>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quiz -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-card">
+    <button class="quiz-close" id="quizClose" aria-label="Cerrar repaso">✕</button>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxgdIV49VxBmIXcGpDpyc7hXCHBbujqCUxf1oFp9V5OffvG8vkaUcKizt0vTuejRqi6/exec";
+
+/* ================= DATA ================= */
+const SPECIES = [
+{id:"algarrobo-blanco", vulgar:"Algarrobo blanco", cientifico:"Prosopis alba", familia:"Fabáceas", otros:"árbol, árbol blanco, tacko yúraj, tacko",
+  rasgos:["Copa ancha y redondeada, con espinas.","Hojas chiquitas compuestas (bipinnadas), en 1 a 3 pares.","Flores amarillas chiquitas en espigas cilíndricas.","Fruto: vaina larga, curva o en espiral, de pulpa dulce."],
+  usos:["Alimenticio","Forrajero","Forestal","Medicinal","Tintóreo","Artesanías"], dato:""},
+{id:"algarrobo-negro", vulgar:"Algarrobo negro", cientifico:"Prosopis nigra", familia:"Fabáceas", otros:"tacko yana, árbol negro",
+  rasgos:["Pierde las hojas en invierno (caducifolio).","Casi sin espinas, o con muy pocas.","Flores amarillas en espigas cilíndricas.","Fruto: vaina torcida, amarillenta con manchas rojizo-violáceas."],
+  usos:["Alimenticio","Forrajero","Forestal","Medicinal","Tintóreo","Artesanías"], dato:""},
+{id:"brea", vulgar:"Brea", cientifico:"Cercidium praecox", familia:"Fabáceas", otros:"palo verde",
+  rasgos:["Arbusto o arbolito de hasta 6 m, con corteza y ramas verdes.","Larga una sustancia gomosa si se la lastima.","Pocas hojas, con 1 solo par de folíolos.","Flores amarillas vistosas, muy llamativas."],
+  usos:["Forestal","Medicinal","Ornamental"], dato:""},
+{id:"cebil", vulgar:"Cebil", cientifico:"Anadenanthera colubrina var. cebil", familia:"Fabáceas", otros:"cebil colorado, curupay",
+  rasgos:["Hojas con 30 a 60 pares de folíolos chiquitos y prolijos.","Flores blanco-cremosas agrupadas en bolitas (capítulos).","Fruto: vaina marrón rojiza, chata y alargada."],
+  usos:["Forestal","Tintóreo","Melífero","Curtiente","Medicinal"], dato:"En Santiago del Estero solo crece en la región serrana. Su fruto es tóxico para el ganado."},
+{id:"ceibo", vulgar:"Ceibo", cientifico:"Erythrina crista-galli", familia:"Fabáceas", otros:"gallito, seibo",
+  rasgos:["Corteza gruesa, con aguijones curvos en las ramas.","Hojas con 3 folíolos grandes.","Flores rojo intenso, grandes, en racimos vistosos."],
+  usos:["Forestal","Ornamental","Medicinal","Tintóreo"], dato:"Su flor fue declarada Flor Nacional Argentina."},
+{id:"chanar", vulgar:"Chañar", cientifico:"Geoffroea decorticans", familia:"Fabáceas", otros:"",
+  rasgos:["La corteza se desprende en tiras y deja ver una corteza nueva verde.","Ramitas con espinas.","Flores amarillo-anaranjadas con rayitas rojizas.","Fruto redondo, rojizo-amarillento, dulce y comestible."],
+  usos:["Alimenticio","Forrajero","Medicinal","Tintóreo","Melífero","Forestal"], dato:""},
+{id:"churqui", vulgar:"Churqui", cientifico:"Acacia caven", familia:"Fabáceas", otros:"espinillo",
+  rasgos:["Espinas de a pares (estípulas espinosas).","Hojas chiquitas, agrupadas en manojitos.","Flores anaranjado-amarillentas, perfumadas, en bolitas.","Fruto: vaina gruesa, negruzca, con una puntita."],
+  usos:["Forestal","Medicinal","Ornamental","Melífero"], dato:""},
+{id:"cina-cina", vulgar:"Cina-cina", cientifico:"Parkinsonia aculeata", familia:"Fabáceas", otros:"",
+  rasgos:["Ramas verdes y espinosas.","Hojas larguísimas y finitas, tipo plumero.","Flores amarillas vistosas con manchas rojas."],
+  usos:["Ornamental","Melífero","Medicinal"], dato:""},
+{id:"duraznillo", vulgar:"Duraznillo", cientifico:"Ruprechtia triflora", familia:"Poligonáceas", otros:"rulo, duraznillo colorado, palo blanco, pelichador",
+  rasgos:["Corteza lisa que se desprende en placas.","Hojas simples, con pelitos (pubescentes).","Planta dioica: hay plantas 'macho' y 'hembra' por separado."],
+  usos:["Medicinal","Curtiembres","Melífero","Forrajero"], dato:""},
+{id:"garabato", vulgar:"Garabato", cientifico:"Acacia praecox", familia:"Fabáceas", otros:"espinillo macho, aromo",
+  rasgos:["Aguijones curvos bien marcados, sobre todo de joven.","Hojas compuestas con 3 a 6 pares de folíolos.","Flores blanco-cremosas, perfumadas, agrupadas en racimos."],
+  usos:["Medicinal","Forestal","Melífero","Para carbón"], dato:""},
+{id:"guayacan", vulgar:"Guayacán", cientifico:"Caesalpinia paraguariensis", familia:"Fabáceas", otros:"",
+  rasgos:["Copa muy amplia, sin espinas.","Corteza fina que se desprende dejando manchas color ocre.","Flores amarillo-anaranjadas.","Fruto: vaina leñosa, negra."],
+  usos:["Forestal","Medicinal","Forrajero","Tintóreo","Curtiente"], dato:"Es común que sus ramas se suelden y retuerzan entre sí."},
+{id:"huinaj", vulgar:"Huiñaj", cientifico:"Tabebuia nodosa", familia:"Bignoniáceas", otros:"palo cruz, caspi cruz",
+  rasgos:["Ramas nudosas que forman ángulos rectos entre sí.","Hojas agrupadas en pequeños manojos.","Flores amarillas acampanadas, muy vistosas."],
+  usos:["Combustible","Forestal"], dato:"Los pobladores rurales dicen que florece antes de una lluvia, anunciándola."},
+{id:"itin", vulgar:"Itín", cientifico:"Prosopis kuntzei", familia:"Fabáceas", otros:"quishca tacko",
+  rasgos:["Ramas rígidas, verdes y espinosas.","Hojas chiquitas que caen temprano (caducas).","Fruto: vaina negra, lustrosa, indehiscente."],
+  usos:["Forestal","Forrajero","Medicinal"], dato:""},
+{id:"lecheron", vulgar:"Lecherón", cientifico:"Sapium haematospermum", familia:"Euforbiáceas", otros:"punúa",
+  rasgos:["Tiene látex blanco (de ahí su nombre).","Hojas lanceoladas, con bordecito finamente aserrado.","Fruto: cápsula con semillas rojas."],
+  usos:["Tintóreo","Medicinal"], dato:""},
+{id:"manzano-del-campo", vulgar:"Manzano del campo", cientifico:"Ruprechtia apetala", familia:"Poligonáceas", otros:"chalchal, shaishal, virarú colorado",
+  rasgos:["Corteza lisa y oscura.","Hojas simples, ovadas a elípticas, con pelitos.","Flores chicas, rojizas o amarillentas."],
+  usos:["Elaboración de utensilios domésticos"], dato:""},
+{id:"meloncillo", vulgar:"Meloncillo", cientifico:"Castela coccinea", familia:"Simarubáceas", otros:"sacha melón, churqui, mistolillo, mistol de cabra, mistol del zorro",
+  rasgos:["Arbusto espinoso, follaje verde oscuro con brotes rojizos.","Hojas chiquitas, oblongo-elípticas.","Fruto muy aromático pero de sabor desagradable."],
+  usos:["Forrajero","Tintóreo"], dato:""},
+{id:"mistol", vulgar:"Mistol", cientifico:"Ziziphus mistol", familia:"Ramnáceas", otros:"cuaresmillo",
+  rasgos:["Árbol espinoso, con ramas en zigzag.","Hojas con 3 nervios longitudinales bien marcados.","Fruto redondo, castaño oscuro al madurar, comestible."],
+  usos:["Alimenticio","Medicinal","Tintóreo","Forrajero","Combustible","Melífero"], dato:"Con su fruto se elabora un dulce tradicional santiagueño (arrope/bolanchao)."},
+{id:"orcko-quebracho", vulgar:"Orcko quebracho", cientifico:"Schinopsis marginata", familia:"Anacardiáceas", otros:"",
+  rasgos:["Hojas compuestas: verdes arriba, grisáceas abajo.","Flores pequeñas con 5 pétalos.","Fruto alado (sámara) que pasa de verde a rojo y luego a castaño."],
+  usos:["Forestal","Combustible","Melífero","Construcciones rurales","Postes","Medicinal"], dato:"Solo crece en la región serrana de Santiago del Estero. Puede producir alergia en personas sensibles."},
+{id:"palma", vulgar:"Palma", cientifico:"Trithrinax campestris", familia:"Arecáceas", otros:"caranday",
+  rasgos:["Palmera de tamaño medio, con tronco cubierto de restos de hojas.","Hojas grandes en forma de abanico (flabeladas).","Fruto redondo, amarillento."],
+  usos:["Artesanías","Ornamental"], dato:""},
+{id:"palo-borracho", vulgar:"Palo borracho", cientifico:"Ceiba chodatii", familia:"Bombacáceas", otros:"yuchán",
+  rasgos:["Tronco verde-grisáceo, hinchado en el medio, con aguijones.","Hojas compuestas, con 5 folíolos por lo general.","Flor grande, blanco-amarillenta.","Fruto lleno de semillas con pelusa blanca y sedosa."],
+  usos:["Medicinal","Ornamental","Tintóreo","Forrajero"], dato:"En Santiago del Estero solo se lo encuentra naturalmente en zonas de serranías."},
+{id:"pata", vulgar:"Pata", cientifico:"Ximenia americana", familia:"Olacáceas", otros:"albarillo, albaricoque",
+  rasgos:["Arbolito o arbusto espinoso.","Hojas verde-glaucas, plegadas a lo largo.","Flores perfumadas.","Fruto anaranjado, perfumado y comestible."],
+  usos:["Alimenticio","Medicinal","Tintóreo","Forrajero","Melífero"], dato:"Antes era abundante en el monte; hoy es escasa por la extracción excesiva."},
+{id:"quebracho-blanco", vulgar:"Quebracho blanco", cientifico:"Aspidosperma quebracho-blanco", familia:"Apocináceas", otros:"",
+  rasgos:["Árbol de gran porte, corteza gruesa y rugosa con grietas profundas.","Hojas simples, dispuestas de a 3.","Flores blanco-amarillentas, perfumadas.","Fruto: folículo leñoso con semillas aladas."],
+  usos:["Forestal","Medicinal"], dato:"Junto con el quebracho colorado es el árbol más alto del monte chaqueño semiárido (hasta 20 m)."},
+{id:"quebracho-colorado-chaqueno", vulgar:"Quebracho colorado chaqueño", cientifico:"Schinopsis balansae", familia:"Anacardiáceas", otros:"",
+  rasgos:["Tronco bastante recto, corteza grisácea con surcos.","Hojas simples, alternas, verde oscuras.","Fruto alado, castaño-verdoso y lustroso."],
+  usos:["Forestal"], dato:""},
+{id:"quebracho-colorado-santiagueno", vulgar:"Quebracho colorado santiagueño", cientifico:"Schinopsis lorentzii", familia:"Anacardiáceas", otros:"páaj pucka",
+  rasgos:["Puede llegar a 20 m de altura y 1 m de diámetro de tronco.","Hojas con 7 a 15 pares de folíolos angostos.","Fruto rojo antes de madurar, castaño claro al madurar."],
+  usos:["Forestal","Melífero","Tintóreo","Curtiente"], dato:"Su madera es muy dura y valiosa. Puede causar alergia en algunas personas."},
+{id:"quenti", vulgar:"Quenti", cientifico:"Prosopis torquata", familia:"Fabáceas", otros:"ckenti, tintitaco",
+  rasgos:["Espinas rectas y delgadas.","Hojas con folíolos chiquitos, muy juntos entre sí.","Fruto: vaina enroscada, como un caracolito, de pulpa dulce."],
+  usos:["Forrajero","Tintóreo","Alimenticio","Melífero","Curtiente","Morteros y ruedas de carro"], dato:""},
+{id:"sauce-criollo", vulgar:"Sauce criollo", cientifico:"Salix humboldtiana", familia:"Salicáceas", otros:"sauce colorado, sauce",
+  rasgos:["Hojas angostas y largas, tipo cinta.","Crece cerca del agua (ríos, costas).","Flores agrupadas en amentos."],
+  usos:["Medicinal","Forrajero"], dato:""},
+{id:"sombra-de-toro", vulgar:"Sombra de toro", cientifico:"Jodina rhombifolia", familia:"Santaláceas", otros:"quebracho flojo, toro sombreana, peje, córop mamán",
+  rasgos:["Hojas rígidas, romboidales, con espinas en las puntas.","Follaje siempre verde (persistente).","Fruto que se abre en 5 segmentos al madurar."],
+  usos:["Medicinal","Tintóreo","Melífero"], dato:""},
+{id:"tala", vulgar:"Tala", cientifico:"Celtis tala", familia:"Celtidáceas", otros:"tala blanca, tala orcko, tala mayu",
+  rasgos:["Copa globosa, tronco y ramas retorcidas.","Espinas rectas, de a pares.","Hojas ovadas, con 3 nervios notables.","Fruto pequeño, anaranjado, dulce."],
+  usos:["Medicinal","Alimenticio","Forrajero","Forestal"], dato:""},
+{id:"tusca", vulgar:"Tusca", cientifico:"Acacia aroma", familia:"Fabáceas", otros:"aromo",
+  rasgos:["Espinas de a pares.","Hojas con 10 a 20 pares de folíolos chiquitos.","Flores anaranjado-amarillentas, muy perfumadas.","Fruto: vaina alargada, castaño oscura."],
+  usos:["Medicinal","Melífero","Forrajero","Tintóreo","Alimenticio"], dato:"Crece ampliamente en zonas de monte degradado."},
+{id:"vinal", vulgar:"Vinal", cientifico:"Prosopis ruscifolia", familia:"Fabáceas", otros:"",
+  rasgos:["Espinas solitarias, grandes y robustas.","Hojas con folíolos anchos y poco numerosos.","Fruto: vaina larga y delgada, amarillenta con manchas vinosas."],
+  usos:["Alimenticio","Forrajero","Forestal","Medicinal","Tintóreo","Artesanías"], dato:"Con sus espinas se fabrica un instrumento de viento llamado 'kishca'."},
+{id:"vinalillo", vulgar:"Vinalillo", cientifico:"Prosopis vinalillo", familia:"Fabáceas", otros:"quilín",
+  rasgos:["Parecido al vinal, pero más chico, con espinas más pequeñas.","Folíolos delgados.","Fruto: vaina achatada, amarillenta con manchas vinosas."],
+  usos:["Forestal","Melífero"], dato:""},
+{id:"visco", vulgar:"Visco", cientifico:"Acacia visco", familia:"Fabáceas", otros:"arca, viscote",
+  rasgos:["Sin espinas (inerme).","Hojas con 20 a 40 pares de folíolos, opuestos.","Flores blanco-amarillentas con estambres bien visibles."],
+  usos:["Forestal","Ornamental","Tintóreo"], dato:"En Santiago del Estero habita en la región del Bosque Chaqueño Serrano."},
+
+/* ---- Cactáceas (Visita Virtual al Sector de Flora Santiagueña - III Cactáceas, Jardín Botánico "Lucas D. Roic", FCF-UNSE, 2014) ---- */
+{id:"acanthocalycium-klimpelianum", vulgar:"Acanthocalycium", cientifico:"Acanthocalycium klimpelianum", familia:"Cactáceas", otros:"",
+  rasgos:["Planta herbácea suculenta, de tallo globoso de hasta 12 cm de diámetro y 10 cm de altura.","Hasta 20 costillas, con 6-9 espinas de color pardo grisáceo.","Flores vistosas, blancas, con tépalos terminados en un fino mucrón oscuro.","Fruto carnoso, dehiscente, de hasta 1 cm de longitud."],
+  usos:["Ornamental"], dato:"En Santiago del Estero solo se encuentra en ambientes serranos del sur provincial. Sin nombre popular registrado."},
+{id:"cereus-aethiops", vulgar:"Hachón", cientifico:"Cereus aethiops", familia:"Cactáceas", otros:"",
+  rasgos:["Planta arbustiva, de tallo cilíndrico y glauco, por lo general poco ramificado, hasta 2 m de altura.","8 costillas, con 9-12 espinas de color negro (a veces con la base roja).","Flores efímeras, blanco rosadas, grandes.","Fruto ovoide, con ápice trunco."],
+  usos:["Ornamental"], dato:"Registrado en ambientes serranos del sur provincial y en bosques vírgenes del centro-este."},
+{id:"cereus-forbesii", vulgar:"Ucle", cientifico:"Cereus forbesii", familia:"Cactáceas", otros:"ucli",
+  rasgos:["Planta arbórea, de tallo columnar y copa amplia, de hasta 6 m de altura.","4-6 espinas grisáceas.","Flores blanco rosadas, grandes.","Frutos ovoides, rojos o morados."],
+  usos:["Forrajero (cladodios)","Medicinal (estómago)","Alimenticio (frutos)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero, principalmente en bosques densos."},
+{id:"cleistocactus-bahumanii", vulgar:"Usvincha", cientifico:"Cleistocactus baumannii", familia:"Cactáceas", otros:"suri ñauin",
+  rasgos:["Tallo cilíndrico, erguido o apoyante, de 1 a 2 m de altura.","15-20 espinas finas, de color blanco, grisáceo o amarillento.","Flores tubulares, rojas, en forma de S.","Fruto globoso, de color rosado o rojo."],
+  usos:["Ornamental"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero."},
+{id:"echinopsis-aurea", vulgar:"Echinopsis dorada", cientifico:"Echinopsis aurea", familia:"Cactáceas", otros:"",
+  rasgos:["Planta herbácea, con tallos cortos, cilíndricos, de hasta 0,50 m de longitud.","14-15 costillas, con 8-10 espinas de color castaño a grisáceo.","Flores de color amarillo limón, en tres series de tépalos.","Fruto globoso, de hasta 2 cm de diámetro."],
+  usos:["Ornamental"], dato:"En Santiago del Estero solo se encuentra en ambientes serranos del sudoeste provincial. Sin nombre popular registrado."},
+{id:"echinopsis-leucantha", vulgar:"Sitqui", cientifico:"Echinopsis leucantha", familia:"Cactáceas", otros:"cardón de burro",
+  rasgos:["Tallo cilíndrico, bajo, puede alcanzar 1 m de altura, con hasta 14 costillas.","5-10 espinas, las centrales de hasta 10 cm de largo, curvadas hacia el centro.","Flores apicales, blancas, con tépalos blancos.","Fruto carnoso, globoso, de color anaranjado."],
+  usos:["Forrajero (tallos)","Alimenticio (frutos)"], dato:"Presente en toda la provincia de Santiago del Estero, particularmente en lugares salobres."},
+{id:"gymnocalycium-schickendantzii", vulgar:"Michoga", cientifico:"Gymnocalycium schickendantzii", familia:"Cactáceas", otros:"mishuva",
+  rasgos:["Tallo globoso, de hasta 12 cm de diámetro y 20 cm de altura, con costillas en forma de mamelones.","3-7 espinas erguidas, de color castaño oscuro.","Flores blancas, con bandas rosadas o marrones.","Fruto fusiforme, rojizo al madurar."],
+  usos:["Ornamental"], dato:"En Santiago del Estero solo se encuentra en ambientes serranos del sudoeste provincial."},
+{id:"harrisia-pomanensis", vulgar:"Ulúa", cientifico:"Harrisia pomanensis", familia:"Cactáceas", otros:"",
+  rasgos:["Planta suculenta, de tallo cilíndrico, rastrero ascendente, hasta 2 m de altura, con 5-6 costillas.","Espinas rectas, negras o grises.","Flores efímeras, blancas, nocturnas.","Fruto carnoso, globoso, rojizo, con pulpa blanca."],
+  usos:["Forrajero (frutos)","Medicinal (limpieza de cara y lavados)","Alimenticio (frutos)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero."},
+{id:"monvillea-spegazzinii", vulgar:"Caspi ucle", cientifico:"Monvillea spegazzinii", familia:"Cactáceas", otros:"",
+  rasgos:["Planta erecta, a veces apoyante, de 1 a 3 m de alto, con tallos verdes o glaucos con manchas blancas.","3-4 costillas provistas de espinas adpresas, de color negro.","Flores de 10-12 cm de largo, blanco rojizas.","Fruto cilíndrico, de 5 cm de largo."],
+  usos:["Forrajero (raíces)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero. Sin nombre popular registrado en la ficha original."},
+{id:"opuntia-elata", vulgar:"Opuntia elata", cientifico:"Opuntia elata", familia:"Cactáceas", otros:"",
+  rasgos:["Planta arbustiva a veces arborescente, hasta 3 m de altura.","Tallos con artejos aplanados, elípticos o lanceolados.","Flores amarillas o suavemente anaranjadas, de ubicación terminal.","Frutos carnosos, obcónicos, rojizos o morados."],
+  usos:["Ornamental"], dato:"En Santiago del Estero es poco frecuente. Sin nombre popular registrado."},
+{id:"opuntia-megapotamica", vulgar:"Opuntia megapotámica", cientifico:"Opuntia megapotamica", familia:"Cactáceas", otros:"",
+  rasgos:["Planta arbustiva a arboriforme, de hasta 2 m de altura.","Tallos con artejos aplanados y redondeados; espinas de 3-4 cm, grisáceas.","Flores de color anaranjado intenso o amarillentas.","Frutos carnosos, obcónicos o globosos, de color violáceo."],
+  usos:["Ornamental"], dato:"Registrada solo en ambientes serranos del sur provincial. Sin nombre popular registrado."},
+{id:"opuntia-quimilo", vulgar:"Quimil", cientifico:"Opuntia quimilo", familia:"Cactáceas", otros:"",
+  rasgos:["Cactácea arborescente de hasta 5 m de altura, con tronco definido.","Tallos con artejos aplanados, elípticos u obovados.","Carente de espinas en artejos jóvenes; con 1-3 espinas grises o blancas en artejos maduros.","Frutos piriformes, de color verde grisáceo."],
+  usos:["Forrajero (frutos)","Medicinal (irritaciones de piel y tos)"], dato:"Presente en toda la provincia de Santiago del Estero."},
+{id:"opuntia-salmiana", vulgar:"Uturungu huacachina", cientifico:"Opuntia salmiana", familia:"Cactáceas", otros:"",
+  rasgos:["Planta herbácea, de tallo cilíndrico, glauco, erecto o decumbente, hasta 50 cm de altura.","1-4 espinas blanquecinas y gloquidios numerosos que se desprenden fácilmente.","Flores pequeñas, en los extremos de los tallos, con tépalos triangulares.","Fruto carnoso, notablemente obcónico, de color rojo intenso a violáceo."],
+  usos:["Ornamental"], dato:"Presente en toda la provincia de Santiago del Estero."},
+{id:"parodia-microsperma", vulgar:"Parodia", cientifico:"Parodia microsperma", familia:"Cactáceas", otros:"",
+  rasgos:["Planta herbácea pequeña, de tallo globoso, no superior a los 8 cm de altura.","10-30 costillas que forman mamelones espiralados; 10-40 espinas blanquecinas a rojizas.","Flores de disposición central, con tépalos de color anaranjado a amarillo.","Fruto semi-seco, dehiscente."],
+  usos:["Ornamental"], dato:"En Santiago del Estero solo registrada para la sierra de Guasayán. Sin nombre popular registrado."},
+{id:"pereskia-sacharosa", vulgar:"Sacha rosa", cientifico:"Pereskia sacharosa", familia:"Cactáceas", otros:"",
+  rasgos:["Planta arbórea o arbustiva, de hasta 6 m de altura, con tronco de hasta 20 cm de diámetro.","Posee hojas verdaderas lanceoladas a ovadas, poco suculentas, con espinas axilares solitarias.","Flores en racimos terminales, llamativas, de color rosado.","Frutos globosos, verdes hasta amarillos."],
+  usos:["Medicinal (quemaduras)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero."},
+{id:"rhipsalis-aculeata", vulgar:"Soldaquín", cientifico:"Rhipsalis aculeata", familia:"Cactáceas", otros:"",
+  rasgos:["Planta epífita, que se adhiere a la corteza del hospedante.","Tallo cilíndrico, con costillas irregulares y 6-10 espinas blancas.","Flores blancas, a veces con manchas rosadas, laterales.","Fruto globoso, rojo o violáceo."],
+  usos:["Medicinal (quebraduras)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero."},
+{id:"stetsonia-coryne", vulgar:"Cardón", cientifico:"Stetsonia coryne", familia:"Cactáceas", otros:"",
+  rasgos:["Planta arbórea, de hasta 10 m de altura, con tronco definido y ramas de color verde opaco de disposición lateral.","7-9 espinas negras, de hasta 8 cm.","Flores solitarias, diurnas, de color blanco a rosado.","Fruto globoso, amarillento o rojizo."],
+  usos:["Forrajero (cladodios)","Medicinal (cicatrizante)","Alimenticio (cladodios)"], dato:"Presente en toda la provincia de Santiago del Estero, particularmente en sitios xerófitos y salobres."},
+{id:"tephrocactus-articulatus", vulgar:"Pata de hualo", cientifico:"Tephrocactus articulatus", familia:"Cactáceas", otros:"",
+  rasgos:["Planta herbácea, densa, de tallo definido, con artejos globulares, de hasta 40 cm de altura.","Carente de espinas o, cuando presentes, hasta 6, finas, acintadas, grisáceas.","Flores llamativas, diurnas, de color blanco.","Fruto seco, indehiscente."],
+  usos:["Ornamental"], dato:"En Santiago del Estero solo registrada en ambientes salinos."},
+{id:"trichocereus-thelegonus", vulgar:"Cactus cola de león", cientifico:"Trichocereus thelegonus", familia:"Cactáceas", otros:"",
+  rasgos:["Tallo rastrero, con el extremo apical erguido de hasta 2 m de largo.","10 costillas, con mamelones hexagonales; 6-12 espinas blancas, grises o negras.","Flores llamativas, grandes, nocturnas.","Fruto globoso."],
+  usos:["Ornamental"], dato:"En Santiago del Estero solo se ha mencionado para el Cerro El Remate."},
+{id:"trichocereus-telegonoides", vulgar:"Alau", cientifico:"Trichocereus thelegonoides", familia:"Cactáceas", otros:"",
+  rasgos:["Planta erecta de 1 m de altura (puede alcanzar 3 m).","Tallo con 15 costillas, con un surco horizontal incompleto entre las aréolas.","Flores apicales, diurnas, llamativas, con tépalos blancos y rosados.","Fruto globoso o elíptico."],
+  usos:["Medicinal (piojos)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero."}
+];
+SPECIES.sort((a,b)=>a.vulgar.localeCompare(b.vulgar,'es'));
+
+/* ================= STORAGE HELPERS (Apps Script backend) ================= */
+let fotosBackend = [];       // cache local con todas las fotos, se llena una vez al cargar la página
+let fotosBackendCargado = false;
+
+async function cargarTodasLasFotos(){
+  try{
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // evita el preflight de CORS
+      body: JSON.stringify({ action: "listarFotos" })
+    });
+    const data = await res.json();
+    fotosBackend = data.fotos || [];
+    fotosBackendCargado = true;
+  }catch(e){
+    console.error('No se pudo cargar el listado de fotos', e);
+    fotosBackend = [];
+  }
+}
+
+async function getPhotos(id){
+  if(!fotosBackendCargado) await cargarTodasLasFotos();
+  return fotosBackend
+    .filter(f => f.especieId === id)
+    .map(f => ({ name: f.alumno, dataUrl: f.fotoUrl, ts: f.fecha }));
+}
+
+async function subirFotoBackend({especieId, especieNombre, especieCientifico, alumno, comentario, dataUrl}){
+  const base64 = dataUrl.split(',')[1]; // saca el prefijo "data:image/jpeg;base64,"
+  const res = await fetch(GAS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "subirFoto",
+      especieId, especieNombre, especieCientifico,
+      alumno, comentario: comentario || "",
+      imagenBase64: base64,
+      tipoMime: "image/jpeg",
+      nombreArchivo: especieId + "-" + Date.now() + ".jpg"
+    })
+  });
+  const data = await res.json();
+  if(!data.ok) throw new Error(data.error || 'fallo al subir la foto');
+  return data;
+}
+
+async function countCompleted(){
+  if(!fotosBackendCargado) await cargarTodasLasFotos();
+  return new Set(fotosBackend.map(f => f.especieId)).size;
+}
+
+function getLocalName(){
+  try{ return localStorage.getItem('studentName') || ''; }catch(e){ return ''; }
+}
+function setLocalName(name){
+  try{ localStorage.setItem('studentName', name); }catch(e){}
+}
+
+/* ================= RENDER ================= */
+const grid = document.getElementById('grid');
+const familyChips = document.getElementById('familyChips');
+const searchInput = document.getElementById('searchInput');
+let activeFamily = 'Todas';
+let searchTerm = '';
+
+const LEAF_SVG = `<svg class="empty-leaf" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#465A30" stroke-width="1.4" stroke-dasharray="3 2"><path d="M12 21C6 21 3 15 3 9c6 0 9 3 9 12z"/><path d="M12 21c6 0 9-6 9-12-6 0-9 3-9 12z"/></svg>`;
+
+function familiesList(){
+  const set = new Set(SPECIES.map(s=>s.familia));
+  return ['Todas', ...Array.from(set).sort((a,b)=>a.localeCompare(b,'es'))];
+}
+
+function renderChips(){
+  familyChips.innerHTML = '';
+  familiesList().forEach(f=>{
+    const b = document.createElement('button');
+    b.className = 'chip' + (f===activeFamily ? ' active':'');
+    b.textContent = f;
+    b.addEventListener('click', ()=>{ activeFamily = f; renderChips(); renderGrid(); });
+    familyChips.appendChild(b);
+  });
+}
+
+let photosCache = {}; // id -> array (populated lazily)
+
+async function renderGrid(){
+  const term = searchTerm.trim().toLowerCase();
+  const filtered = SPECIES.filter(s=>{
+    const matchFamily = activeFamily==='Todas' || s.familia===activeFamily;
+    const matchTerm = !term || s.vulgar.toLowerCase().includes(term) || s.cientifico.toLowerCase().includes(term);
+    return matchFamily && matchTerm;
+  });
+  grid.innerHTML = '';
+  filtered.forEach(s=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.setAttribute('aria-label','Ver ficha de '+s.vulgar);
+    card.innerHTML = `
+      <div class="tape"></div>
+      <div class="card-photo" id="thumb-${s.id}">${LEAF_SVG}</div>
+      <div class="card-body">
+        <p class="vulgar">${s.vulgar}</p>
+        <p class="cientifico">${s.cientifico}</p>
+        <p class="status" id="status-${s.id}">cargando...</p>
+      </div>`;
+    card.addEventListener('click', ()=>openModal(s.id));
+    card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal(s.id);} });
+    grid.appendChild(card);
+    hydrateCard(s.id);
+  });
+}
+
+async function hydrateCard(id){
+  const photos = await getPhotos(id);
+  photosCache[id] = photos;
+  const thumb = document.getElementById('thumb-'+id);
+  const status = document.getElementById('status-'+id);
+  if(!thumb || !status) return;
+  if(photos.length>0){
+    thumb.innerHTML = `<img src="${photos[0].dataUrl}" alt="Foto de ${id}">` + (photos.length>1 ? `<span class="photo-count">+${photos.length}</span>` : '');
+    status.textContent = photos.length===1 ? '1 foto subida' : photos.length+' fotos subidas';
+    status.classList.add('done');
+  } else {
+    status.textContent = 'sin foto todavía';
+    status.classList.remove('done');
+  }
+}
+
+async function refreshProgress(){
+  const completed = await countCompleted();
+  document.getElementById('progressText').textContent = `${completed} / ${SPECIES.length} especies fotografiadas`;
+  document.getElementById('progressFill').style.width = (completed/SPECIES.length*100).toFixed(0)+'%';
+}
+
+/* ================= MODAL ================= */
+const modalOverlay = document.getElementById('modalOverlay');
+let currentSpeciesId = null;
+
+async function openModal(id){
+  const s = SPECIES.find(x=>x.id===id);
+  currentSpeciesId = id;
+  document.getElementById('mVulgar').textContent = s.vulgar;
+  document.getElementById('mCientifico').textContent = s.cientifico;
+  document.getElementById('mFamilia').textContent = s.familia;
+  document.getElementById('mOtros').textContent = s.otros ? 'También conocido como: ' + s.otros + '.' : '';
+  document.getElementById('mRasgos').innerHTML = s.rasgos.map(r=>`<li>${r}</li>`).join('');
+  document.getElementById('mUsos').innerHTML = s.usos.map(u=>`<span class="uso-tag">${u}</span>`).join('');
+  const datoBox = document.getElementById('mDatoBox');
+  if(s.dato){ datoBox.style.display='block'; document.getElementById('mDato').textContent = s.dato; }
+  else { datoBox.style.display='none'; }
+
+  document.getElementById('studentName').value = getLocalName();
+  await renderGallery(id);
+  modalOverlay.classList.add('open');
+}
+function closeModal(){ modalOverlay.classList.remove('open'); currentSpeciesId=null; }
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', e=>{ if(e.target===modalOverlay) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeQuiz(); } });
+
+async function renderGallery(id){
+  const photos = await getPhotos(id);
+  photosCache[id] = photos;
+  const g = document.getElementById('mGallery');
+  const emptyMsg = document.getElementById('mEmptyMsg');
+  if(photos.length===0){
+    g.innerHTML=''; emptyMsg.style.display='block';
+  } else {
+    emptyMsg.style.display='none';
+    g.innerHTML = photos.map((p,i)=>`
+      <div class="polaroid">
+        <img src="${p.dataUrl}" alt="Foto de ${id} subida por ${p.name}">
+        <span class="who">${p.name}</span>
+      </div>`).join('');
+  }
+}
+
+/* ---- Upload ---- */
+function compressImage(file, maxDim=700, quality=0.65){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = e=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let w = img.width, h = img.height;
+        if(w>h && w>maxDim){ h = Math.round(h*maxDim/w); w = maxDim; }
+        else if(h>=w && h>maxDim){ w = Math.round(w*maxDim/h); h = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = ()=>reject(new Error('No se pudo leer la imagen'));
+      img.src = e.target.result;
+    };
+    reader.onerror = ()=>reject(new Error('No se pudo leer el archivo'));
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('uploadForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  if(!currentSpeciesId) return;
+  const nameInput = document.getElementById('studentName');
+  const fileInput = document.getElementById('photoInput');
+  const btn = document.getElementById('uploadBtn');
+  const hint = document.getElementById('uploadHint');
+  const name = nameInput.value.trim();
+  const file = fileInput.files[0];
+  if(!name || !file) return;
+
+  const s = SPECIES.find(x => x.id === currentSpeciesId);
+
+  btn.disabled = true; btn.textContent = 'Subiendo...';
+  hint.textContent = 'Comprimiendo y guardando la foto...';
+  try{
+    const dataUrl = await compressImage(file);
+    await subirFotoBackend({
+      especieId: currentSpeciesId,
+      especieNombre: s.vulgar,
+      especieCientifico: s.cientifico,
+      alumno: name,
+      comentario: '',
+      dataUrl
+    });
+    await cargarTodasLasFotos(); // refresca la cache con la foto recién subida
+    setLocalName(name);
+    fileInput.value = '';
+    hint.textContent = '¡Foto agregada! Gracias por sumar al álbum.';
+    await renderGallery(currentSpeciesId);
+    await hydrateCard(currentSpeciesId);
+    await refreshProgress();
+  }catch(err){
+    console.error(err);
+    hint.textContent = 'Uy, no se pudo subir la foto. Probá de nuevo o con otra imagen.';
+  }finally{
+    btn.disabled = false; btn.textContent = 'Subir foto';
+  }
+});
+
+/* ================= SEARCH ================= */
+searchInput.addEventListener('input', e=>{ searchTerm = e.target.value; renderGrid(); });
+document.getElementById('openQuizBtn').addEventListener('click', startQuiz);
+
+/* ================= QUIZ ================= */
+const quizOverlay = document.getElementById('quizOverlay');
+const quizContent = document.getElementById('quizContent');
+document.getElementById('quizClose').addEventListener('click', closeQuiz);
+quizOverlay.addEventListener('click', e=>{ if(e.target===quizOverlay) closeQuiz(); });
+
+let quizQueue = [], quizIndex = 0, quizScore = 0, quizTotal = 10;
+
+function shuffle(arr){ return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]); }
+
+function buildQuestion(){
+  const types = ['vulgar-a-cientifico','cientifico-a-vulgar','vulgar-a-familia'];
+  const type = types[Math.floor(Math.random()*types.length)];
+  const s = SPECIES[Math.floor(Math.random()*SPECIES.length)];
+  let question, correct, pool;
+  if(type==='vulgar-a-cientifico'){
+    question = `¿Cuál es el nombre científico del <b>${s.vulgar}</b>?`;
+    correct = s.cientifico;
+    pool = shuffle(SPECIES.filter(x=>x.id!==s.id)).slice(0,3).map(x=>x.cientifico);
+  } else if(type==='cientifico-a-vulgar'){
+    question = `¿A qué especie corresponde <i>${s.cientifico}</i>?`;
+    correct = s.vulgar;
+    pool = shuffle(SPECIES.filter(x=>x.id!==s.id)).slice(0,3).map(x=>x.vulgar);
+  } else {
+    question = `¿A qué familia botánica pertenece el <b>${s.vulgar}</b>?`;
+    correct = s.familia;
+    const otherFamilies = shuffle(Array.from(new Set(SPECIES.filter(x=>x.familia!==s.familia).map(x=>x.familia))));
+    pool = otherFamilies.slice(0,3);
+  }
+  const options = shuffle([correct, ...pool]);
+  return {question, correct, options};
+}
+
+function startQuiz(){
+  quizQueue = Array.from({length:quizTotal}, buildQuestion);
+  quizIndex = 0; quizScore = 0;
+  quizOverlay.classList.add('open');
+  renderQuizQuestion();
+}
+function closeQuiz(){ quizOverlay.classList.remove('open'); }
+
+function renderQuizQuestion(){
+  if(quizIndex >= quizQueue.length){
+    quizContent.innerHTML = `
+      <div class="quiz-start-msg">
+        <p class="section-label" style="font-size:1.4rem;">¡Terminaste la ronda!</p>
+        <p>Acertaste <strong>${quizScore} de ${quizTotal}</strong> preguntas.</p>
+        <button class="quiz-start-btn" id="quizAgain">Repasar de nuevo</button>
+      </div>`;
+    document.getElementById('quizAgain').addEventListener('click', startQuiz);
+    return;
+  }
+  const q = quizQueue[quizIndex];
+  quizContent.innerHTML = `
+    <p class="quiz-progress">Pregunta ${quizIndex+1} de ${quizQueue.length}</p>
+    <p class="quiz-score">Puntaje: ${quizScore}</p>
+    <p class="quiz-question">${q.question}</p>
+    <div class="quiz-options">
+      ${q.options.map((o,i)=>`<button class="quiz-opt" data-opt="${i}">${o}</button>`).join('')}
+    </div>
+    <button class="quiz-next" id="quizNext">Siguiente →</button>`;
+  quizContent.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const chosen = btn.textContent;
+      quizContent.querySelectorAll('.quiz-opt').forEach(b=>{
+        b.disabled = true;
+        if(b.textContent === q.correct) b.classList.add('correct');
+        else if(b===btn) b.classList.add('wrong');
+      });
+      if(chosen === q.correct) quizScore++;
+      document.getElementById('quizNext').style.display='inline-block';
+    });
+  });
+  document.getElementById('quizNext').addEventListener('click', ()=>{
+    quizIndex++; renderQuizQuestion();
+  });
+}
+
+/* ================= INIT ================= */
+(async function init(){
+  await cargarTodasLasFotos();
+  renderChips();
+  renderGrid();
+  refreshProgress();
+})();
+</script>
+</body>
+</html>
