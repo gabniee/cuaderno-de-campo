@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cuaderno de Campo — Flora Santiagueña</title>
+<title>Álbum interactivo: Flora Santiagueña</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -45,18 +45,6 @@
 
   /* ---------- Header ---------- */
   header{ text-align:center; margin-bottom:22px; position:relative;}
-  .login-link{
-    position:absolute; top:0; right:0;
-    display:inline-flex; align-items:center; gap:6px;
-    background:transparent; border:1.5px solid var(--forest); color:var(--forest);
-    text-decoration:none; padding:8px 16px; border-radius:99px;
-    font-family:'Work Sans', sans-serif; font-weight:600; font-size:0.82rem;
-    transition:background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-  }
-  .login-link:hover{ background:var(--forest); color:var(--paper); transform:translateY(-1px); }
-  @media (max-width:640px){
-    .login-link{ position:static; margin-bottom:14px; }
-  }
   .eyebrow{
     font-family:'Caveat', cursive; font-size:1.35rem; color:var(--ochre-dark);
     letter-spacing:0.3px; margin-bottom:-6px; display:block; transform:rotate(-1.2deg);
@@ -110,6 +98,18 @@
   }
   .quiz-btn:hover{transform:translateY(-1px);}
   .quiz-btn:focus-visible, button:focus-visible, input:focus-visible{outline:2.5px solid var(--ochre); outline-offset:2px;}
+
+  .login-btn{
+    position:absolute; top:0; right:0; background:transparent; color:var(--forest);
+    border:1.5px solid var(--forest); padding:8px 16px; border-radius:8px;
+    font-family:'Work Sans'; font-weight:600; font-size:0.85rem; cursor:pointer;
+    text-decoration:none; white-space:nowrap; transition:background 0.12s ease, color 0.12s ease;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .login-btn:hover{background:var(--forest); color:#fbf3e7;}
+  @media (max-width:640px){
+    .login-btn{ position:static; display:inline-flex; margin-top:12px; }
+  }
 
   .chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:26px;}
   .chip{
@@ -285,9 +285,9 @@
 <div class="wrap">
 
   <header>
-    <a href="panel-docente.html" class="login-link">🔒 Login docente</a>
+    <a href="panel-docente.html" class="login-btn">🔒 Ingresar</a>
     <span class="eyebrow">Jardín Botánico "Ing. Ftal. Lucas D. Roic" · FCF-UNSE</span>
-    <h1>Cuaderno de Campo: Flora Santiagueña</h1>
+    <h1>Álbum interactivo: Flora Santiagueña</h1>
     <p class="sub">Álbum del curso. Cada especie es una ficha del monte santiagueño — completala con tu propia foto cuando la encuentres.</p>
   </header>
 
@@ -370,17 +370,17 @@
 </div>
 
 <script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyDkgDwjPltisaPDvRbtkfhBJ_XVygAsyt68tyPCqvQi7JBw8Eak6JZ_rYuAIqNaPsK/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxgdIV49VxBmIXcGpDpyc7hXCHBbujqCUxf1oFp9V5OffvG8vkaUcKizt0vTuejRqi6/exec";
 
 /* ================= DATA ================= */
 const SPECIES = [
-{id:"algarrobo-blanco", vulgar:"Algarrobo blanco", cientifico:"Prosopis alba", familia:"Fabáceas", otros:"árbol, árbol blanco, tacko yúraj, tacko",
+{id:"algarrobo-blanco", vulgar:"Algarrobo blanco", cientifico:"Neltuma alba", familia:"Fabáceas", otros:"árbol, árbol blanco, tacko yúraj, tacko",
   rasgos:["Copa ancha y redondeada, con espinas.","Hojas chiquitas compuestas (bipinnadas), en 1 a 3 pares.","Flores amarillas chiquitas en espigas cilíndricas.","Fruto: vaina larga, curva o en espiral, de pulpa dulce."],
   usos:["Alimenticio","Forrajero","Forestal","Medicinal","Tintóreo","Artesanías"], dato:""},
-{id:"algarrobo-negro", vulgar:"Algarrobo negro", cientifico:"Prosopis nigra", familia:"Fabáceas", otros:"tacko yana, árbol negro",
+{id:"algarrobo-negro", vulgar:"Algarrobo negro", cientifico:"Neltuma nigra", familia:"Fabáceas", otros:"tacko yana, árbol negro",
   rasgos:["Pierde las hojas en invierno (caducifolio).","Casi sin espinas, o con muy pocas.","Flores amarillas en espigas cilíndricas.","Fruto: vaina torcida, amarillenta con manchas rojizo-violáceas."],
   usos:["Alimenticio","Forrajero","Forestal","Medicinal","Tintóreo","Artesanías"], dato:""},
-{id:"brea", vulgar:"Brea", cientifico:"Cercidium praecox", familia:"Fabáceas", otros:"palo verde",
+{id:"brea", vulgar:"Brea", cientifico:"Parkinsonia praecox", familia:"Fabáceas", otros:"palo verde",
   rasgos:["Arbusto o arbolito de hasta 6 m, con corteza y ramas verdes.","Larga una sustancia gomosa si se la lastima.","Pocas hojas, con 1 solo par de folíolos.","Flores amarillas vistosas, muy llamativas."],
   usos:["Forestal","Medicinal","Ornamental"], dato:""},
 {id:"cebil", vulgar:"Cebil", cientifico:"Anadenanthera colubrina var. cebil", familia:"Fabáceas", otros:"cebil colorado, curupay",
@@ -392,7 +392,7 @@ const SPECIES = [
 {id:"chanar", vulgar:"Chañar", cientifico:"Geoffroea decorticans", familia:"Fabáceas", otros:"",
   rasgos:["La corteza se desprende en tiras y deja ver una corteza nueva verde.","Ramitas con espinas.","Flores amarillo-anaranjadas con rayitas rojizas.","Fruto redondo, rojizo-amarillento, dulce y comestible."],
   usos:["Alimenticio","Forrajero","Medicinal","Tintóreo","Melífero","Forestal"], dato:""},
-{id:"churqui", vulgar:"Churqui", cientifico:"Acacia caven", familia:"Fabáceas", otros:"espinillo",
+{id:"churqui", vulgar:"Churqui", cientifico:"Vachellia caven", familia:"Fabáceas", otros:"espinillo",
   rasgos:["Espinas de a pares (estípulas espinosas).","Hojas chiquitas, agrupadas en manojitos.","Flores anaranjado-amarillentas, perfumadas, en bolitas.","Fruto: vaina gruesa, negruzca, con una puntita."],
   usos:["Forestal","Medicinal","Ornamental","Melífero"], dato:""},
 {id:"cina-cina", vulgar:"Cina-cina", cientifico:"Parkinsonia aculeata", familia:"Fabáceas", otros:"",
@@ -401,16 +401,16 @@ const SPECIES = [
 {id:"duraznillo", vulgar:"Duraznillo", cientifico:"Ruprechtia triflora", familia:"Poligonáceas", otros:"rulo, duraznillo colorado, palo blanco, pelichador",
   rasgos:["Corteza lisa que se desprende en placas.","Hojas simples, con pelitos (pubescentes).","Planta dioica: hay plantas 'macho' y 'hembra' por separado."],
   usos:["Medicinal","Curtiembres","Melífero","Forrajero"], dato:""},
-{id:"garabato", vulgar:"Garabato", cientifico:"Acacia praecox", familia:"Fabáceas", otros:"espinillo macho, aromo",
+{id:"garabato", vulgar:"Garabato", cientifico:"Senegalia praecox", familia:"Fabáceas", otros:"espinillo macho, aromo",
   rasgos:["Aguijones curvos bien marcados, sobre todo de joven.","Hojas compuestas con 3 a 6 pares de folíolos.","Flores blanco-cremosas, perfumadas, agrupadas en racimos."],
   usos:["Medicinal","Forestal","Melífero","Para carbón"], dato:""},
-{id:"guayacan", vulgar:"Guayacán", cientifico:"Caesalpinia paraguariensis", familia:"Fabáceas", otros:"",
+{id:"guayacan", vulgar:"Guayacán", cientifico:"Libidibia paraguariensis", familia:"Fabáceas", otros:"",
   rasgos:["Copa muy amplia, sin espinas.","Corteza fina que se desprende dejando manchas color ocre.","Flores amarillo-anaranjadas.","Fruto: vaina leñosa, negra."],
   usos:["Forestal","Medicinal","Forrajero","Tintóreo","Curtiente"], dato:"Es común que sus ramas se suelden y retuerzan entre sí."},
 {id:"huinaj", vulgar:"Huiñaj", cientifico:"Tabebuia nodosa", familia:"Bignoniáceas", otros:"palo cruz, caspi cruz",
   rasgos:["Ramas nudosas que forman ángulos rectos entre sí.","Hojas agrupadas en pequeños manojos.","Flores amarillas acampanadas, muy vistosas."],
   usos:["Combustible","Forestal"], dato:"Los pobladores rurales dicen que florece antes de una lluvia, anunciándola."},
-{id:"itin", vulgar:"Itín", cientifico:"Prosopis kuntzei", familia:"Fabáceas", otros:"quishca tacko",
+{id:"itin", vulgar:"Itín", cientifico:"Neltuma kuntzei", familia:"Fabáceas", otros:"quishca tacko",
   rasgos:["Ramas rígidas, verdes y espinosas.","Hojas chiquitas que caen temprano (caducas).","Fruto: vaina negra, lustrosa, indehiscente."],
   usos:["Forestal","Forrajero","Medicinal"], dato:""},
 {id:"lecheron", vulgar:"Lecherón", cientifico:"Sapium haematospermum", familia:"Euforbiáceas", otros:"punúa",
@@ -422,7 +422,7 @@ const SPECIES = [
 {id:"meloncillo", vulgar:"Meloncillo", cientifico:"Castela coccinea", familia:"Simarubáceas", otros:"sacha melón, churqui, mistolillo, mistol de cabra, mistol del zorro",
   rasgos:["Arbusto espinoso, follaje verde oscuro con brotes rojizos.","Hojas chiquitas, oblongo-elípticas.","Fruto muy aromático pero de sabor desagradable."],
   usos:["Forrajero","Tintóreo"], dato:""},
-{id:"mistol", vulgar:"Mistol", cientifico:"Ziziphus mistol", familia:"Ramnáceas", otros:"cuaresmillo",
+{id:"mistol", vulgar:"Mistol", cientifico:"Sarcomphalus mistol", familia:"Ramnáceas", otros:"cuaresmillo",
   rasgos:["Árbol espinoso, con ramas en zigzag.","Hojas con 3 nervios longitudinales bien marcados.","Fruto redondo, castaño oscuro al madurar, comestible."],
   usos:["Alimenticio","Medicinal","Tintóreo","Forrajero","Combustible","Melífero"], dato:"Con su fruto se elabora un dulce tradicional santiagueño (arrope/bolanchao)."},
 {id:"orcko-quebracho", vulgar:"Orcko quebracho", cientifico:"Schinopsis marginata", familia:"Anacardiáceas", otros:"",
@@ -446,7 +446,7 @@ const SPECIES = [
 {id:"quebracho-colorado-santiagueno", vulgar:"Quebracho colorado santiagueño", cientifico:"Schinopsis lorentzii", familia:"Anacardiáceas", otros:"páaj pucka",
   rasgos:["Puede llegar a 20 m de altura y 1 m de diámetro de tronco.","Hojas con 7 a 15 pares de folíolos angostos.","Fruto rojo antes de madurar, castaño claro al madurar."],
   usos:["Forestal","Melífero","Tintóreo","Curtiente"], dato:"Su madera es muy dura y valiosa. Puede causar alergia en algunas personas."},
-{id:"quenti", vulgar:"Quenti", cientifico:"Prosopis torquata", familia:"Fabáceas", otros:"ckenti, tintitaco",
+{id:"quenti", vulgar:"Quenti", cientifico:"Strombocarpa torquata", familia:"Fabáceas", otros:"ckenti, tintitaco",
   rasgos:["Espinas rectas y delgadas.","Hojas con folíolos chiquitos, muy juntos entre sí.","Fruto: vaina enroscada, como un caracolito, de pulpa dulce."],
   usos:["Forrajero","Tintóreo","Alimenticio","Melífero","Curtiente","Morteros y ruedas de carro"], dato:""},
 {id:"sauce-criollo", vulgar:"Sauce criollo", cientifico:"Salix humboldtiana", familia:"Salicáceas", otros:"sauce colorado, sauce",
@@ -455,19 +455,19 @@ const SPECIES = [
 {id:"sombra-de-toro", vulgar:"Sombra de toro", cientifico:"Jodina rhombifolia", familia:"Santaláceas", otros:"quebracho flojo, toro sombreana, peje, córop mamán",
   rasgos:["Hojas rígidas, romboidales, con espinas en las puntas.","Follaje siempre verde (persistente).","Fruto que se abre en 5 segmentos al madurar."],
   usos:["Medicinal","Tintóreo","Melífero"], dato:""},
-{id:"tala", vulgar:"Tala", cientifico:"Celtis tala", familia:"Celtidáceas", otros:"tala blanca, tala orcko, tala mayu",
+{id:"tala", vulgar:"Tala", cientifico:"Celtis ehrenbergiana", familia:"Celtidáceas", otros:"tala blanca, tala orcko, tala mayu",
   rasgos:["Copa globosa, tronco y ramas retorcidas.","Espinas rectas, de a pares.","Hojas ovadas, con 3 nervios notables.","Fruto pequeño, anaranjado, dulce."],
   usos:["Medicinal","Alimenticio","Forrajero","Forestal"], dato:""},
-{id:"tusca", vulgar:"Tusca", cientifico:"Acacia aroma", familia:"Fabáceas", otros:"aromo",
+{id:"tusca", vulgar:"Tusca", cientifico:"Vachellia aroma", familia:"Fabáceas", otros:"aromo",
   rasgos:["Espinas de a pares.","Hojas con 10 a 20 pares de folíolos chiquitos.","Flores anaranjado-amarillentas, muy perfumadas.","Fruto: vaina alargada, castaño oscura."],
   usos:["Medicinal","Melífero","Forrajero","Tintóreo","Alimenticio"], dato:"Crece ampliamente en zonas de monte degradado."},
-{id:"vinal", vulgar:"Vinal", cientifico:"Prosopis ruscifolia", familia:"Fabáceas", otros:"",
+{id:"vinal", vulgar:"Vinal", cientifico:"Neltuma ruscifolia", familia:"Fabáceas", otros:"",
   rasgos:["Espinas solitarias, grandes y robustas.","Hojas con folíolos anchos y poco numerosos.","Fruto: vaina larga y delgada, amarillenta con manchas vinosas."],
   usos:["Alimenticio","Forrajero","Forestal","Medicinal","Tintóreo","Artesanías"], dato:"Con sus espinas se fabrica un instrumento de viento llamado 'kishca'."},
-{id:"vinalillo", vulgar:"Vinalillo", cientifico:"Prosopis vinalillo", familia:"Fabáceas", otros:"quilín",
+{id:"vinalillo", vulgar:"Vinalillo", cientifico:"Neltuma vinalillo", familia:"Fabáceas", otros:"quilín",
   rasgos:["Parecido al vinal, pero más chico, con espinas más pequeñas.","Folíolos delgados.","Fruto: vaina achatada, amarillenta con manchas vinosas."],
   usos:["Forestal","Melífero"], dato:""},
-{id:"visco", vulgar:"Visco", cientifico:"Acacia visco", familia:"Fabáceas", otros:"arca, viscote",
+{id:"visco", vulgar:"Visco", cientifico:"Parasenegalia visco", familia:"Fabáceas", otros:"arca, viscote",
   rasgos:["Sin espinas (inerme).","Hojas con 20 a 40 pares de folíolos, opuestos.","Flores blanco-amarillentas con estambres bien visibles."],
   usos:["Forestal","Ornamental","Tintóreo"], dato:"En Santiago del Estero habita en la región del Bosque Chaqueño Serrano."},
 
@@ -496,7 +496,7 @@ const SPECIES = [
 {id:"harrisia-pomanensis", vulgar:"Ulúa", cientifico:"Harrisia pomanensis", familia:"Cactáceas", otros:"",
   rasgos:["Planta suculenta, de tallo cilíndrico, rastrero ascendente, hasta 2 m de altura, con 5-6 costillas.","Espinas rectas, negras o grises.","Flores efímeras, blancas, nocturnas.","Fruto carnoso, globoso, rojizo, con pulpa blanca."],
   usos:["Forrajero (frutos)","Medicinal (limpieza de cara y lavados)","Alimenticio (frutos)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero."},
-{id:"monvillea-spegazzinii", vulgar:"Caspi ucle", cientifico:"Monvillea spegazzinii", familia:"Cactáceas", otros:"",
+{id:"monvillea-spegazzinii", vulgar:"Caspi ucle", cientifico:"Cereus spegazzinii", familia:"Cactáceas", otros:"",
   rasgos:["Planta erecta, a veces apoyante, de 1 a 3 m de alto, con tallos verdes o glaucos con manchas blancas.","3-4 costillas provistas de espinas adpresas, de color negro.","Flores de 10-12 cm de largo, blanco rojizas.","Fruto cilíndrico, de 5 cm de largo."],
   usos:["Forrajero (raíces)"], dato:"Presente en todos los ambientes de la provincia de Santiago del Estero. Sin nombre popular registrado en la ficha original."},
 {id:"opuntia-elata", vulgar:"Opuntia elata", cientifico:"Opuntia elata", familia:"Cactáceas", otros:"",
@@ -508,7 +508,7 @@ const SPECIES = [
 {id:"opuntia-quimilo", vulgar:"Quimil", cientifico:"Opuntia quimilo", familia:"Cactáceas", otros:"",
   rasgos:["Cactácea arborescente de hasta 5 m de altura, con tronco definido.","Tallos con artejos aplanados, elípticos u obovados.","Carente de espinas en artejos jóvenes; con 1-3 espinas grises o blancas en artejos maduros.","Frutos piriformes, de color verde grisáceo."],
   usos:["Forrajero (frutos)","Medicinal (irritaciones de piel y tos)"], dato:"Presente en toda la provincia de Santiago del Estero."},
-{id:"opuntia-salmiana", vulgar:"Uturungu huacachina", cientifico:"Opuntia salmiana", familia:"Cactáceas", otros:"",
+{id:"opuntia-salmiana", vulgar:"Uturungu huacachina", cientifico:"Salmonopuntia salmiana", familia:"Cactáceas", otros:"",
   rasgos:["Planta herbácea, de tallo cilíndrico, glauco, erecto o decumbente, hasta 50 cm de altura.","1-4 espinas blanquecinas y gloquidios numerosos que se desprenden fácilmente.","Flores pequeñas, en los extremos de los tallos, con tépalos triangulares.","Fruto carnoso, notablemente obcónico, de color rojo intenso a violáceo."],
   usos:["Ornamental"], dato:"Presente en toda la provincia de Santiago del Estero."},
 {id:"parodia-microsperma", vulgar:"Parodia", cientifico:"Parodia microsperma", familia:"Cactáceas", otros:"",
